@@ -601,6 +601,22 @@ html[dir="rtl"] .t-card blockquote { line-height:1.8; }
 .t-card--shot figcaption { margin-top:.75rem; padding-top:.75rem; flex-direction:row; align-items:center; gap:.45rem; font-size:.8rem; color:var(--ink-soft); }
 .t-card--shot figcaption svg { width:.95rem; height:.95rem; color:var(--brand); flex:none; }
 @media (hover:none) { .marquee:active .mq-track { animation-play-state:paused; } }
+/* real Google Maps rating badge (value + count live in CLINIC.rating) */
+.g-rating {
+  margin-top:1.5rem; display:inline-flex; flex-wrap:wrap; align-items:center; gap:.4rem .7rem;
+  padding:.7rem 1.1rem; border-radius:var(--radius-card); border:1px solid var(--hairline);
+  background:var(--surface-card); box-shadow:0 18px 40px -30px rgba(15,47,99,.35); transition:border-color .25s;
+}
+.g-rating:hover { border-color:var(--brand); }
+.g-rating-v { font-size:1.6rem; line-height:1; font-weight:500; color:var(--ink); }
+.g-stars { position:relative; display:inline-block; font-size:1.15rem; line-height:1; letter-spacing:.08em !important; color:#d7dae1; direction:ltr; }
+.g-stars::before { content:"★★★★★"; }
+.g-stars-fill { position:absolute; inset:0 auto 0 0; overflow:hidden; white-space:nowrap; color:#f5b400; }
+.g-stars-fill::before { content:"★★★★★"; }
+.g-rating-c { font-size:.9rem; color:var(--ink-soft); }
+.g-rating-go { display:inline-flex; align-items:center; gap:.35rem; font-size:.85rem; font-weight:500; color:var(--brand); }
+.g-rating-go svg { width:.95rem; height:.95rem; }
+@media (max-width:639.98px) { .g-rating-go { flex-basis:100%; } }
 .testi-foot { margin-top:2rem; display:flex; justify-content:center; }
 
 /* =========================================================
@@ -857,6 +873,12 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <div class="px">
       <span class="eyebrow" data-i18n="testimonials.eyebrow"></span>
       <h2 class="h-stack" id="testimonials-title" data-split="lines" data-i18n="testimonials.title"></h2>
+      <a class="g-rating" id="gRating" target="_blank" rel="noopener noreferrer" data-iv="y:20" data-iv-cfg="200,24">
+        <span class="g-rating-v" dir="ltr" id="gRatingValue"></span>
+        <span class="g-stars" aria-hidden="true"><span class="g-stars-fill" id="gRatingFill"></span></span>
+        <span class="g-rating-c" id="gRatingCount"></span>
+        <span class="g-rating-go"><span data-i18n="testimonials.ratingLink"></span><svg aria-hidden="true"><use href="#i-external"/></svg></span>
+      </a>
     </div>
     <div class="marquee" dir="ltr" data-iv="y:30" data-iv-cfg="180,26">
       <div class="mq-track" id="mqTrack"></div>
@@ -1049,6 +1071,8 @@ const CLINIC = {
     open: '08:00', close: '17:00',
     days: [6, 0, 1, 2, 3, 4],
   },
+  // ▶ GOOGLE RATING — copy the real values from the clinic's Google Maps card (update when they change).
+  rating: { value: 3.7, count: 9 },
   // Social links — add { key: 0, href: 'https://…' } entries (labels in footer.social) when the clinic has accounts.
   social: [],
 };
@@ -1177,6 +1201,9 @@ const I18N = {
       title: ['تقييمات مرضانا', 'على Google'],
       source: 'مراجعة على خرائط Google',
       all: 'عرض كل المراجعات على خرائط Google',
+      ratingCount: '{n} مراجعات على Google Maps',
+      ratingLink: 'عرض التقييمات على Google Maps',
+      ratingAria: 'تقييم العيادة على Google Maps: {v} من 5 — {n} مراجعات. عرض التقييمات',
       items: [
         { alt: 'مراجعة Google من Yakoub Bouhentala: 5 نجوم — «ماشاء الله»' },
         { alt: 'مراجعة Google من Achraf Ferhati: 5 نجوم' },
@@ -1330,6 +1357,9 @@ const I18N = {
       title: ['Avis de nos', 'patients sur Google'],
       source: 'Avis sur Google Maps',
       all: 'Voir tous les avis sur Google Maps',
+      ratingCount: '({n} avis sur Google Maps)',
+      ratingLink: 'Voir les avis sur Google Maps',
+      ratingAria: 'Note du cabinet sur Google Maps : {v} sur 5 — {n} avis. Voir les avis',
       items: [
         { alt: 'Avis Google de Yakoub Bouhentala : 5 étoiles — « ماشاء الله »' },
         { alt: 'Avis Google d’Achraf Ferhati : 5 étoiles' },
@@ -1704,6 +1734,9 @@ function renderStatic() {
   /* location: Google Maps + directions links (map itself is built in initLocation) */
   $('#locMapsBtn').href = CLINIC.maps.link;
   $('#reviewsLink').href = CLINIC.maps.link;
+  $('#gRating').href = CLINIC.maps.link;
+  $('#gRatingValue').textContent = CLINIC.rating.value.toFixed(1);
+  $('#gRatingFill').style.width = (CLINIC.rating.value / 5 * 100).toFixed(1) + '%';
   $('#locDirBtn').href = CLINIC.maps.directions;
   const social = CLINIC.social.map((s) => `<li><a href="${esc(s.href)}" target="${s.href === '#' ? '_self' : '_blank'}" rel="noopener noreferrer" data-i18n="footer.social.${s.key}"></a></li>`).join('');
   $('#fSocial').innerHTML = social;
@@ -1738,6 +1771,9 @@ function applyLang(lang) {
   });
   $$('[data-wa]').forEach((el) => { el.href = waHref(el.dataset.wa); waSafe(el); });
   $$('[data-tel]').forEach((el) => { el.href = telHref(); });
+  const fill = (k) => t(k).replace('{n}', CLINIC.rating.count).replace('{v}', CLINIC.rating.value.toFixed(1));
+  $('#gRatingCount').textContent = fill('testimonials.ratingCount');
+  $('#gRating').setAttribute('aria-label', fill('testimonials.ratingAria'));
   langHooks.forEach((fn) => fn());
   try { localStorage.setItem('bouhentala-lang', lang); } catch (e) {}
 }
