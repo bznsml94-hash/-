@@ -30,7 +30,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&family=Onest:wght@400;500&display=swap" />
 <!-- HERO IMAGE — clinic building (keep in sync with the hero <img>) -->
-<link rel="preload" as="image" href="images/clinic-building.webp" type="image/webp" fetchpriority="high" />
+<link rel="preload" as="image" href="images/clinic-building.webp" type="image/webp" fetchpriority="high" media="(max-width:639.98px)" />
+<link rel="preload" as="image" href="images/clinic-building-desktop.webp" type="image/webp" fetchpriority="high" media="(min-width:640px)" />
 
 <!-- Leaflet (interactive OpenStreetMap map in the location section) -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -215,7 +216,7 @@ html[dir="rtl"] .loader-fill { transform-origin:right; }
 .hero-plate { position:absolute; inset:0; z-index:-10; }
 .hero-plate-inner { position:absolute; left:0; right:0; top:-16%; height:132%; width:100%; will-change:transform; }
 /* clinic building photo: keep the shop-front sign in frame on every screen */
-.hero-plate-inner img { width:100%; height:100%; object-fit:cover; object-position:58% 42%; }
+.hero-plate-inner img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
 @media (max-width:639.98px) { .hero-plate-inner img { object-position:62% 45%; } }
 /* No colour tint on the building photo: only light, neutral shading behind the text areas
    (header strip at the top, title/lead column on the reading-start side, tagline at the bottom). */
@@ -235,7 +236,7 @@ html[dir="rtl"] .hero-overlay { background:linear-gradient(to left, rgba(0,0,0,.
   display:inline-block; padding:.85rem 1.1rem; margin-inline-start:-1.1rem; border-radius:1rem;
   background:rgba(0,0,0,0); transition:background-color .9s ease .4s;
 }
-.hero-lead.is-in { background:rgba(0,0,0,.34); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.hero-lead.is-in { background:rgba(0,0,0,.16); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); }
 @media (max-width:639.98px) { .hero-lead { margin-inline-start:-.6rem; padding:.7rem .8rem; } }
 
 /* Header */
@@ -755,8 +756,12 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <div class="hero-plate" aria-hidden="true">
       <div class="hero-plate-inner" id="heroPlate">
         <!-- HERO IMAGE — clinic building (loaded immediately, not lazy) -->
-        <img src="images/clinic-building.webp" width="1206" height="880" alt="" loading="eager" fetchpriority="high" decoding="async"
-          data-i18n-attr="alt:hero.imgAlt" />
+        <picture>
+          <!-- desktop: wide front-facing photo; phones: taller angled photo -->
+          <source media="(min-width:640px)" srcset="images/clinic-building-desktop.webp" width="1376" height="768" type="image/webp" />
+          <img src="images/clinic-building.webp" width="1206" height="880" alt="" loading="eager" fetchpriority="high" decoding="async"
+            data-i18n-attr="alt:hero.imgAlt" />
+        </picture>
         <div class="hero-overlay"></div>
       </div>
     </div>
