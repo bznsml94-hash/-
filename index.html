@@ -562,6 +562,8 @@ html[dir="rtl"] .loc-list dt { font-size:.85rem; letter-spacing:0; }
 .stat { border-top:1px solid rgba(255,255,255,.2); padding-top:1.25rem; }
 .stat dd { display:flex; flex-direction:column; }
 .stat-v { font-size:3.75rem; line-height:1; font-weight:500; letter-spacing:-.025em; }
+/* word values (رعاية / واتساب) must fit the half-width card on phones */
+@media (max-width:639.98px) { .stat-v { font-size:min(3.75rem, 11vw); white-space:nowrap; } }
 @media (min-width:640px) { .stat-v { font-size:4.5rem; } }
 .stat-l { font-size:.875rem; line-height:1.25rem; color:rgba(255,255,255,.65); margin-top:.75rem; }
 html[dir="rtl"] .stat-l { font-size:.95rem; }
@@ -1167,7 +1169,7 @@ const I18N = {
         { value: 'رعاية', label: 'تشخيص ومتابعة دقيقة لكل حالة' },
         { value: '6/7', label: 'أيام استقبال أسبوعيًا (الجمعة مغلق)' },
         { value: '08:00', label: 'بداية الاستقبال — حتى 17:00' },
-        { value: '1', label: 'تواصل فوري عبر واتساب لترتيب الزيارة' },
+        { value: 'واتساب', label: 'تواصل مباشر عبر واتساب' },
       ],
     },
     testimonials: {
@@ -1320,7 +1322,7 @@ const I18N = {
         { value: 'Soins', label: 'Diagnostic et suivi précis de chaque cas' },
         { value: '6/7', label: "Jours d'ouverture (vendredi fermé)" },
         { value: '8h00', label: "Ouverture le matin — jusqu'à 17h00" },
-        { value: '1', label: 'Contact immédiat sur WhatsApp pour organiser la visite' },
+        { value: 'WhatsApp', label: 'Contact direct sur WhatsApp' },
       ],
     },
     testimonials: {
