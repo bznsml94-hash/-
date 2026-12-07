@@ -217,17 +217,26 @@ html[dir="rtl"] .loader-fill { transform-origin:right; }
 /* clinic building photo: keep the shop-front sign in frame on every screen */
 .hero-plate-inner img { width:100%; height:100%; object-fit:cover; object-position:58% 42%; }
 @media (max-width:639.98px) { .hero-plate-inner img { object-position:62% 45%; } }
-/* lighter in the middle so the building and its sign stay readable; darker top/bottom keep the text legible */
+/* No colour tint on the building photo: only light, neutral shading behind the text areas
+   (header strip at the top, title/lead column on the reading-start side, tagline at the bottom). */
 .hero-overlay {
   position:absolute; inset:0;
-  --hero-v:linear-gradient(to bottom, rgba(15,47,99,.74) 0%, rgba(15,47,99,.32) 45%, rgba(15,47,99,.38) 60%, rgba(15,47,99,.86) 100%);
-  /* side scrim under the text column (reading-start side) */
-  background:linear-gradient(to right, rgba(15,47,99,.72) 0%, rgba(15,47,99,.4) 34%, rgba(15,47,99,0) 62%), var(--hero-v);
+  --hero-top:linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 22%);
+  --hero-bottom:linear-gradient(to top, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 32%);
+  background:linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 30%, rgba(0,0,0,0) 48%), var(--hero-top), var(--hero-bottom);
 }
-html[dir="rtl"] .hero-overlay { background:linear-gradient(to left, rgba(15,47,99,.72) 0%, rgba(15,47,99,.4) 34%, rgba(15,47,99,0) 62%), var(--hero-v); }
+html[dir="rtl"] .hero-overlay { background:linear-gradient(to left, rgba(0,0,0,.5) 0%, rgba(0,0,0,.22) 30%, rgba(0,0,0,0) 48%), var(--hero-top), var(--hero-bottom); }
 @media (max-width:639.98px) {
-  .hero-overlay, html[dir="rtl"] .hero-overlay { background:linear-gradient(to bottom, rgba(15,47,99,.8) 0%, rgba(15,47,99,.55) 40%, rgba(15,47,99,.35) 62%, rgba(15,47,99,.86) 100%); }
+  .hero-overlay, html[dir="rtl"] .hero-overlay { background:linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.4) 34%, rgba(0,0,0,0) 54%, rgba(0,0,0,0) 66%, rgba(0,0,0,.55) 100%); }
 }
+.hero-title, .hero-tagline { text-shadow:0 2px 18px rgba(0,0,0,.35); }
+/* the lead paragraph sits over the bright shop sign: a soft, neutral frosted panel behind that paragraph only */
+.hero-lead {
+  display:inline-block; padding:.85rem 1.1rem; margin-inline-start:-1.1rem; border-radius:1rem;
+  background:rgba(0,0,0,0); transition:background-color .9s ease .4s;
+}
+.hero-lead.is-in { background:rgba(0,0,0,.34); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+@media (max-width:639.98px) { .hero-lead { margin-inline-start:-.6rem; padding:.7rem .8rem; } }
 
 /* Header */
 .site-header { position:relative; z-index:5; display:flex; align-items:center; padding:1.5rem 1.5rem 0; font-size:.75rem; line-height:1rem; color:#fff; }
@@ -273,7 +282,7 @@ html[dir="rtl"] .brand { font-size:1.125rem; }
 @media (min-width:640px) { .hero-title-wrap { padding-left:2.5rem; padding-right:2.5rem; } }
 .hero-title { font-size:12.5vw; font-weight:500; text-transform:uppercase; line-height:.85; letter-spacing:-.02em; white-space:nowrap; }
 html[dir="rtl"] .hero-title { line-height:1.18; }
-.hero-lead { max-width:34rem; margin-top:1rem; font-size:1.05rem; line-height:1.7; color:rgba(255,255,255,.95); text-shadow:0 2px 14px rgba(15,47,99,.55); }
+.hero-lead { max-width:34rem; margin-top:1rem; font-size:1.05rem; line-height:1.7; color:rgba(255,255,255,.95); text-shadow:0 1px 3px rgba(0,0,0,.55), 0 2px 14px rgba(0,0,0,.45); }
 html[dir="rtl"] .hero-lead { font-size:1.15rem; line-height:1.85; }
 @media (max-width:639px) { .hero-lead { font-size:.95rem; } }
 
@@ -583,6 +592,14 @@ html[dir="rtl"] .t-card blockquote { line-height:1.8; }
 .t-card figcaption { margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--hairline); display:flex; flex-direction:column; }
 .t-name { font-weight:500; }
 .t-role { font-size:.875rem; line-height:1.25rem; color:var(--ink-soft); }
+/* Google Maps review screenshots: shown whole (contain), never cropped or stretched */
+.t-card--shot { background:var(--surface-card); border:1px solid var(--hairline); padding:1.1rem 1.1rem .9rem; box-shadow:0 18px 40px -30px rgba(15,47,99,.35); }
+.t-shot { flex:1; display:flex; align-items:center; justify-content:center; min-height:7.5rem; }
+.t-shot img { width:100%; height:auto; max-height:9.5rem; object-fit:contain; -webkit-user-drag:none; user-select:none; }
+.t-card--shot figcaption { margin-top:.75rem; padding-top:.75rem; flex-direction:row; align-items:center; gap:.45rem; font-size:.8rem; color:var(--ink-soft); }
+.t-card--shot figcaption svg { width:.95rem; height:.95rem; color:var(--brand); flex:none; }
+@media (hover:none) { .marquee:active .mq-track { animation-play-state:paused; } }
+.testi-foot { margin-top:2rem; display:flex; justify-content:center; }
 
 /* =========================================================
    FOOTER
@@ -693,6 +710,7 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     <symbol id="i-joint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v6a3.5 3.5 0 0 0 7 0v-6"/><path d="M8.5 21.5v-5a3.5 3.5 0 0 1 7 0v5"/><circle cx="18.6" cy="12" r="1.6"/></g></symbol>
     <symbol id="i-cast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="7.5" width="18.4" height="9" rx="4.5" transform="rotate(-35 12 12)"/><path d="M9.2 8.1l5.6 7.8M6.6 10l2.8 3.9M14.6 10.1l2.8 3.9"/></g></symbol>
     <symbol id="i-sport" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></g></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.7a2.2 2.2 0 0 0-2.2-2.2H6.7a2.2 2.2 0 0 0-2.2 2.2v6.6a2.2 2.2 0 0 0 2.2 2.2h1.8"/></g></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
@@ -819,6 +837,9 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
       <a class="faq-cta-btn" data-wa="" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="faq.ctaBtn"></span>
       </a>
+      <a class="faq-cta-btn" data-tel="">
+        <svg aria-hidden="true" style="color:var(--brand)"><use href="#i-phone"/></svg><span data-i18n="location.call"></span>
+      </a>
     </div>
   </section>
 
@@ -837,6 +858,11 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
     </div>
     <div class="marquee" dir="ltr" data-iv="y:30" data-iv-cfg="180,26">
       <div class="mq-track" id="mqTrack"></div>
+    </div>
+    <div class="testi-foot px">
+      <a class="faq-cta-btn" id="reviewsLink" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" style="color:var(--brand)"><use href="#i-external"/></svg><span data-i18n="testimonials.all"></span>
+      </a>
     </div>
   </section>
 
@@ -866,6 +892,9 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
             <span data-i18n="location.book"></span>
           </a>
           <div class="loc-row">
+            <a class="loc-ghost" data-tel="">
+              <svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="location.call"></span>
+            </a>
             <button class="loc-ghost" id="locCopy" type="button">
               <svg aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="location.copy"></span>
             </button>
@@ -963,6 +992,9 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
           <span class="pill-arrow"><svg class="dir-flip" aria-hidden="true"><use href="#i-arrow"/></svg></span>
         </a>
         <div class="menu-bottom-r">
+          <a class="glass-btn lang-btn" data-tel="" data-i18n-attr="aria-label:location.call">
+            <svg aria-hidden="true"><use href="#i-phone"/></svg><span dir="ltr" class="tel-num"></span>
+          </a>
           <button class="glass-btn lang-btn" type="button" data-lang-toggle data-i18n-attr="aria-label:lang.label">
             <svg aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="lang.short"></span>
           </button>
@@ -994,7 +1026,9 @@ html[dir="rtl"] .wa-tip { transform:translateX(-8px); font-size:.82rem; }
 const CLINIC = {
   // ▶ PHONE / WHATSAPP — international format, digits only (country code + number, no "+", no spaces).
   // 0668 13 46 43 is the number on the clinic's sign and Google Maps listing.
-  whatsapp: '213668134643',
+  // ONE number for both actions: calls (tel:+213...) and WhatsApp (wa.me/213...). Local 0668... -> 213 668... (drop the leading 0).
+  phone: '213668134643',
+  get whatsapp() { return this.phone; },
   phoneDisplay: '0668 13 46 43',
   // ▶ WHATSAPP MESSAGE — pre-filled text used by EVERY WhatsApp button on the site (both languages).
   waMessage: 'السلام عليكم، أرغب في حجز موعد في عيادة طب وجراحة العظام والمفاصل للدكتور بوهنتالة شوقي. هل يمكنكم إخباري بأقرب موعد متاح؟',
@@ -1033,6 +1067,14 @@ const MEDIA = {
     { id: 'images/service-fractures.webp', icon: 'cast', pos: '72% center' },
     { id: 'images/service-sports.webp', icon: 'sport', pos: '62% 55%' },
     { id: 'images/service-xray-rehab.webp', icon: 'xray', pos: '42% center' },
+  ],
+  /* ▶ GOOGLE REVIEWS — screenshots of the clinic's Google Maps reviews (images/reviews/); order matches testimonials.items */
+  reviews: [
+    { src: 'images/reviews/review-yakoub-bouhentala.webp', w: 704, h: 224 },
+    { src: 'images/reviews/review-achraf-ferhati.webp', w: 704, h: 176 },
+    { src: 'images/reviews/review-akram-guessoum.webp', w: 704, h: 216 },
+    { src: 'images/reviews/review-ghani-ghani.webp', w: 704, h: 176 },
+    { src: 'images/reviews/review-ferhat-houd.webp', w: 704, h: 180 },
   ],
 };
 
@@ -1103,7 +1145,7 @@ const I18N = {
       sub: 'إجابات واضحة عن أكثر ما يسأل عنه المرضى قبل زيارتهم الأولى.',
       items: [
         { q: 'كيف أحجز موعدًا في العيادة؟',
-          a: 'راسلنا عبر واتساب أو اتصل بنا على الرقم 0668 13 46 43، وسيقترح عليك فريق الاستقبال أقرب موعد متاح ويؤكده لك.',
+          a: 'راسلنا عبر واتساب أو اتصل بنا على الرقم ⁦0668 13 46 43⁩، وسيقترح عليك فريق الاستقبال أقرب موعد متاح ويؤكده لك.',
           link: 'احجز الآن عبر واتساب', href: 'wa' },
         { q: 'ماذا أُحضر معي في الزيارة الأولى؟',
           a: 'أحضر صور الأشعة والتحاليل السابقة إن وُجدت (أشعة، سكانير أو رنين مغناطيسي)، وقائمة الأدوية التي تتناولها، وأي تقارير طبية تخص حالتك؛ فهذا يساعد الطبيب على تشخيص أسرع وأدق.' },
@@ -1122,22 +1164,23 @@ const I18N = {
       eyebrow: 'العيادة في سطور',
       title: ['رعاية واضحة', 'ومواعيد منتظمة'],
       items: [
-        { value: '5', label: 'مجالات علاجية للعظام والمفاصل' },
+        { value: '5', label: 'تخصصات عظمية ومفصلية متكاملة' },
         { value: '6/7', label: 'أيام استقبال أسبوعيًا (الجمعة مغلق)' },
         { value: '08:00', label: 'بداية الاستقبال — حتى 17:00' },
-        { value: '1', label: 'رسالة واتساب تكفي لحجز موعدك' },
+        { value: '1', label: 'خطوة واحدة عبر واتساب لتأكيد الموعد' },
       ],
     },
     testimonials: {
       eyebrow: 'آراء المرضى',
-      title: ['كلمات من', 'مرضانا'],
-      /* EDITABLE PLACEHOLDERS — replace with genuine patient reviews, shared with consent. */
+      title: ['تقييمات مرضانا', 'على Google'],
+      source: 'مراجعة على خرائط Google',
+      all: 'عرض كل المراجعات على خرائط Google',
       items: [
-        { quote: 'استبدل هذا النص بتقييم حقيقي من مريض عولج من آلام الظهر أو الانزلاق الغضروفي — بكلماته وبعد موافقته.', name: 'اسم المريض', role: 'العمود الفقري' },
-        { quote: 'أضف هنا رأي مريض حقيقي عن علاج خشونة الركبة أو الكتف — الراحة والتحسّن في الحركة.', name: 'اسم المريضة', role: 'آلام المفاصل' },
-        { quote: 'مكان تقييم مريض تابع علاج كسر أو جبيرة في العيادة. اجعله قصيرًا وصادقًا ومنشورًا بموافقته.', name: 'اسم المريض', role: 'الكسور والجبائر' },
-        { quote: 'ضع هنا رأي رياضي حقيقي عن علاج إصابة الأربطة والعودة إلى الملعب، بعد إذنه.', name: 'اسم المريض', role: 'إصابات الرياضيين' },
-        { quote: 'شارك تقييمًا حقيقيًا عن الكشف وقراءة الأشعة ووضوح شرح الطبيب للحالة.', name: 'اسم المريضة', role: 'الكشف الطبي' },
+        { alt: 'مراجعة Google من Yakoub Bouhentala: 5 نجوم — «ماشاء الله»' },
+        { alt: 'مراجعة Google من Achraf Ferhati: 5 نجوم' },
+        { alt: 'مراجعة Google من Akram Guessoum: 4 نجوم' },
+        { alt: 'مراجعة Google من Ghani Ghani: 5 نجوم' },
+        { alt: 'مراجعة Google من Ferhat Houd: 3 نجوم' },
       ],
     },
     footer: {
@@ -1167,6 +1210,7 @@ const I18N = {
       hoursLabel: 'ساعات العمل',
       hours: 'السبت – الخميس: 08:00 صباحاً – 05:00 مساءً',
       book: 'احجز موعدك عبر واتساب',
+      call: 'اتصل بنا: ⁦0668 13 46 43⁩',
       btn: 'الفتح في «خرائط Google»',
       directions: 'الاتجاهات',
       openNow: 'مفتوح الآن', closedNow: 'مغلق الآن',
@@ -1273,22 +1317,23 @@ const I18N = {
       eyebrow: 'Le cabinet en bref',
       title: ['Des soins clairs,', 'des horaires réguliers'],
       items: [
-        { value: '5', label: 'Domaines de soins des os et articulations' },
+        { value: '5', label: 'Spécialités osseuses et articulaires complètes' },
         { value: '6/7', label: "Jours d'ouverture (vendredi fermé)" },
         { value: '8h00', label: "Ouverture le matin — jusqu'à 17h00" },
-        { value: '1', label: 'Message WhatsApp suffit pour réserver' },
+        { value: '1', label: 'Une seule étape sur WhatsApp pour confirmer' },
       ],
     },
     testimonials: {
       eyebrow: 'Avis des patients',
-      title: ['Paroles de', 'patients'],
-      /* EDITABLE PLACEHOLDERS — replace with genuine patient reviews, shared with consent. */
+      title: ['Avis de nos', 'patients sur Google'],
+      source: 'Avis sur Google Maps',
+      all: 'Voir tous les avis sur Google Maps',
       items: [
-        { quote: "Remplacez ce texte par un véritable avis d'un patient traité pour le dos ou une hernie discale — avec son accord.", name: 'Nom du patient', role: 'Colonne vertébrale' },
-        { quote: "Ajoutez ici l'avis réel d'un patient soigné pour l'arthrose du genou ou de l'épaule.", name: 'Nom de la patiente', role: 'Articulations' },
-        { quote: "L'avis d'un patient suivi pour une fracture ou un plâtre. Court, sincère et publié avec son accord.", name: 'Nom du patient', role: 'Fractures & plâtres' },
-        { quote: "Le témoignage réel d'un sportif soigné pour une lésion ligamentaire, avec sa permission.", name: 'Nom du patient', role: 'Traumatologie du sport' },
-        { quote: 'Un avis authentique sur la consultation, la lecture des radios et la clarté des explications.', name: 'Nom de la patiente', role: 'Consultation' },
+        { alt: 'Avis Google de Yakoub Bouhentala : 5 étoiles — « ماشاء الله »' },
+        { alt: 'Avis Google d’Achraf Ferhati : 5 étoiles' },
+        { alt: 'Avis Google d’Akram Guessoum : 4 étoiles' },
+        { alt: 'Avis Google de Ghani Ghani : 5 étoiles' },
+        { alt: 'Avis Google de Ferhat Houd : 3 étoiles' },
       ],
     },
     footer: {
@@ -1318,6 +1363,7 @@ const I18N = {
       hoursLabel: 'Horaires',
       hours: 'Samedi – jeudi : 8h00 – 17h00',
       book: 'Réserver sur WhatsApp',
+      call: 'Appeler : 0668 13 46 43',
       btn: 'Ouvrir dans Google Maps',
       directions: 'Itinéraire',
       openNow: 'Ouvert', closedNow: 'Fermé',
@@ -1380,6 +1426,8 @@ addEventListener('resize', fitRem);
 function waHref() {
   return `https://wa.me/${CLINIC.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(CLINIC.waMessage)}`;
 }
+/* phone calls - same number as WhatsApp */
+const telHref = () => `tel:+${CLINIC.phone.replace(/\D/g, '')}`;
 /* guarantee every WhatsApp link opens in a new tab safely */
 const waSafe = (el) => { el.target = '_blank'; el.rel = 'noopener noreferrer'; };
 
@@ -1635,12 +1683,12 @@ function renderStatic() {
       <dd><span class="stat-v"><bdi dir="ltr" data-i18n="stats.items.${i}.value"></bdi></span><span class="stat-l" aria-hidden="true" data-i18n="stats.items.${i}.label"></span></dd>
     </div>`).join('');
 
-  /* testimonials marquee (two identical groups for a seamless loop) */
+  /* testimonials marquee — Google Maps review screenshots (two identical groups for a seamless loop) */
   const group = (hidden) => `<ul class="mq-group"${hidden ? ' aria-hidden="true"' : ''}>` +
-    I18N.fr.testimonials.items.map((_, i) => `
-      <li class="mq-item"><figure class="t-card">
-        <div><svg class="q-glyph" aria-hidden="true"><use href="#i-quote"/></svg><blockquote data-i18n="testimonials.items.${i}.quote"></blockquote></div>
-        <figcaption><span class="t-name" data-i18n="testimonials.items.${i}.name"></span><span class="t-role" data-i18n="testimonials.items.${i}.role"></span></figcaption>
+    MEDIA.reviews.map((r, i) => `
+      <li class="mq-item"><figure class="t-card t-card--shot">
+        <div class="t-shot"><img src="${r.src}" width="${r.w}" height="${r.h}" alt="" loading="lazy" decoding="async" draggable="false" data-i18n-attr="alt:testimonials.items.${i}.alt" /></div>
+        <figcaption><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="testimonials.source"></span></figcaption>
       </figure></li>`).join('') + '</ul>';
   $('#mqTrack').innerHTML = group(false) + group(true);
 
@@ -1653,12 +1701,14 @@ function renderStatic() {
 
   /* location: Google Maps + directions links (map itself is built in initLocation) */
   $('#locMapsBtn').href = CLINIC.maps.link;
+  $('#reviewsLink').href = CLINIC.maps.link;
   $('#locDirBtn').href = CLINIC.maps.directions;
   const social = CLINIC.social.map((s) => `<li><a href="${esc(s.href)}" target="${s.href === '#' ? '_self' : '_blank'}" rel="noopener noreferrer" data-i18n="footer.social.${s.key}"></a></li>`).join('');
   $('#fSocial').innerHTML = social;
   $('#menuSocial').innerHTML = social;
   $('#fLegal').innerHTML = ['#', '#'].map((h, i) => `<li><a href="${h}" data-i18n="footer.legal.${i}"></a></li>`).join('');
-  const fPhone = $('#fPhone'); fPhone.href = `tel:+${CLINIC.whatsapp.replace(/\D/g, '')}`; fPhone.textContent = CLINIC.phoneDisplay;
+  const fPhone = $('#fPhone'); fPhone.href = telHref();
+  $$('.tel-num').forEach((el) => { el.textContent = CLINIC.phoneDisplay; }); fPhone.textContent = CLINIC.phoneDisplay;
 
   /* menu links */
   const menuAnchors = ['#services', '#doctors', '#faq', '#testimonials', '#location'];
@@ -1685,6 +1735,7 @@ function applyLang(lang) {
     });
   });
   $$('[data-wa]').forEach((el) => { el.href = waHref(el.dataset.wa); waSafe(el); });
+  $$('[data-tel]').forEach((el) => { el.href = telHref(); });
   langHooks.forEach((fn) => fn());
   try { localStorage.setItem('bouhentala-lang', lang); } catch (e) {}
 }
