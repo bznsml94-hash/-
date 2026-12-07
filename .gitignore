@@ -3,3 +3,8 @@ desktop.ini
 .DS_Store
 .vscode/
 .claude/
+node_modules/
+.env
+.env.*
+.vercel/
+*.log
