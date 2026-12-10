@@ -47,11 +47,11 @@ const MEDIA = {
   member: 'images/clinic-treatment-room.webp',
   /* ▶ SERVICES — one image + icon per treatment; order matches services.items. `pos` = object-position focus. */
   services: [
-    { id: 'images/service-spine.webp', icon: 'spine', pos: 'center 45%' },
-    { id: 'images/service-joints.webp', icon: 'joint', pos: '55% center' },
-    { id: 'images/service-fractures.webp', icon: 'cast', pos: '72% center' },
+    { id: 'images/service-spine.webp', icon: 'spine', pos: 'center 38%' },
+    { id: 'images/service-joints.webp', icon: 'joint', pos: '50% 62%' },
+    { id: 'images/service-fractures.webp', icon: 'cast', pos: '40% 60%' },
     { id: 'images/service-sports.webp', icon: 'sport', pos: '62% 55%' },
-    { id: 'images/service-xray-rehab.webp', icon: 'xray', pos: '42% center' },
+    { id: 'images/service-xray-rehab.webp', icon: 'xray', pos: 'center' },
   ],
   /* ▶ GOOGLE REVIEWS — screenshots of the clinic's Google Maps reviews (images/reviews/); order matches testimonials.items */
   reviews: [
@@ -117,7 +117,7 @@ const I18N = {
       book: 'احجز عبر واتساب',
       items: [
         { title: 'العمود الفقري والظهر والرقبة', desc: 'تشخيص وعلاج آلام الظهر والرقبة، الانزلاق الغضروفي وعرق النسا، بخطة علاج تخفّف الألم وتعيد لك حركتك.', alt: 'رسم توضيحي للعمود الفقري مع موضع الألم' },
-        { title: 'خشونة وآلام المفاصل', desc: 'علاج خشونة وآلام الركبة والورك والكتف، وتحسين مرونة المفصل لتعود إلى المشي والحركة براحة.', alt: 'مريضة تمسك ركبتها مع رسم توضيحي لمفصل الركبة' },
+        { title: 'خشونة وآلام المفاصل', desc: 'علاج خشونة وآلام الركبة والورك والكتف، وتحسين مرونة المفصل لتعود إلى المشي والحركة براحة.', alt: 'رجل يمسك ركبته مع رسم توضيحي لمفصل الركبة' },
         { title: 'الكسور والجبائر', desc: 'تشخيص الكسور وتثبيتها بالجبائر، ومتابعة منتظمة لالتئام العظم حتى العودة الآمنة للحركة.', alt: 'ساق في جبيرة بيضاء بجانب عكاز' },
         { title: 'إصابات الرياضيين والأربطة والأوتار', desc: 'علاج التواءات وتمزقات الأربطة والأوتار وإصابات الملاعب، مع برنامج عودة تدريجية للنشاط الرياضي.', alt: 'رجل يمسك ركبته من ألم إصابة رياضية' },
         { title: 'الكشف الطبي وقراءة الأشعة والتأهيل الحركي', desc: 'كشف سريري شامل وقراءة دقيقة للأشعة والتحاليل، مع توجيهات وتمارين تأهيل حركي بعد الإصابة أو العملية.', alt: 'طبيب يراجع صورة أشعة بجانب نموذج لمفصل الركبة' },
@@ -272,7 +272,7 @@ const I18N = {
       book: 'Réserver sur WhatsApp',
       items: [
         { title: 'Colonne, dos & cou', desc: 'Diagnostic et traitement des douleurs du dos et du cou, hernie discale et sciatique, avec un plan qui soulage et rend la mobilité.', alt: 'Illustration de la colonne vertébrale avec la zone douloureuse' },
-        { title: 'Arthrose & douleurs articulaires', desc: "Prise en charge de l'arthrose et des douleurs du genou, de la hanche et de l'épaule pour marcher et bouger plus librement.", alt: 'Patiente tenant son genou, illustration de l’articulation' },
+        { title: 'Arthrose & douleurs articulaires', desc: "Prise en charge de l'arthrose et des douleurs du genou, de la hanche et de l'épaule pour marcher et bouger plus librement.", alt: 'Homme tenant son genou, illustration de l’articulation' },
         { title: 'Fractures & plâtres', desc: "Diagnostic et immobilisation des fractures, suivi régulier de la consolidation jusqu'à une reprise sûre.", alt: 'Jambe plâtrée à côté d’une béquille' },
         { title: 'Traumatologie du sport', desc: 'Entorses, lésions des ligaments et des tendons, blessures de terrain — avec un retour progressif à l’activité.', alt: 'Homme tenant son genou après une blessure sportive' },
         { title: 'Consultation, radiologie & rééducation', desc: 'Examen clinique complet, lecture précise des radiographies et analyses, conseils et exercices de rééducation.', alt: 'Médecin examinant une radiographie près d’un modèle de genou' },

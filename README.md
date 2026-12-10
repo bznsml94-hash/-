@@ -48,8 +48,8 @@ Dr. Bouhentala Chaouki — Cabinet d'Orthopédie et Traumatologie.
 | `service-xray-rehab.webp` | الكشف وقراءة الأشعة والتأهيل |
 | `highlight-shoulder.webp`, `highlight-foot.webp`, `highlight-splint.webp` | شرائح الهيرو |
 
-> ⚠️ صور الخدمات والشرائح (عدا `highlight-splint.webp`) نسخ معاينة عليها علامات iStock / Shutterstock / Dreamstime المائية.
-> قبل النشر للعميل: اشترِ الترخيص واستبدلها بالنسخة النظيفة **بنفس اسم الملف**، أو ضع صوراً مجانية/خاصة بالعيادة.
+> ✅ استُبدلت بنسخ نظيفة عالية الجودة: `service-spine`, `service-joints`, `service-fractures`, `service-xray-rehab`, `highlight-shoulder`, `highlight-splint`.
+> ⚠️ ما زالت نسخ معاينة عليها علامات مائية: `service-sports.webp` و `highlight-foot.webp` — استبدلهما **بنفس اسم الملف** قبل النشر للعميل.
 
 ## التشغيل محلياً
 ```powershell
